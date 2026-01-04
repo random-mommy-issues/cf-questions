@@ -22,18 +22,5 @@ class userApi{
     }
 }
 
-class submissionsApi{
-    constructor(uri = BASE_URL){
-        this.uri = uri ; 
 
-    }
-    async  fetchUserSubmissions(handle, limit = 2000) {
-        const res = await axios.get(`${this.uri}/user.status`, {
-            params: { handle }
-        });
-
-        return res.data.result.slice(0, limit);
-    }
-}
-
-export { submissionsApi , userApi} ; 
+export default new userApi() ;  

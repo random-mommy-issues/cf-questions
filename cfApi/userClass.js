@@ -1,15 +1,13 @@
 class User {
      
-    constructor( handle , curr_rating , max_rating , rank  ){
-        this.handle = handle ; 
-        this.curr_rating = null ; 
-        this.max_rating = null ; 
-        this.rank = null ; 
+    constructor( userData ){
+        this.handle = userData.handle ; 
+        this.rating = userData.rating ; 
+        this.maxRating = userData.maxRating ; 
+        this.rank = userData.rank ; 
     } 
 
-    getUser(  userMethod ) { 
-        
-    }
+    
 
 }
 
