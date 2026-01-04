@@ -21,7 +21,7 @@ export const createUserController = async (req, res) =>{
 export const fetchUserController = async (req , res) =>{
     const handle = req.body.handle ; 
     const controller = new fetchUser(handle) ; 
-    const r = controller.fetchUser(); 
+    const r = await controller.findUser(); 
     res.json(r)  ; 
 }
 

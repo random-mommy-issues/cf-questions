@@ -23,7 +23,10 @@ class submissionClass {
     }
 
     async findByHandle(handle) {
-        return await this.collection.find({ handle }).toArray();
+        const ans =  await this.collection.find({ handle }).toArray();
+        const res = ans[0].submissions; 
+        //console.log(ans[0].submissions) ; 
+        return res ;
     }
 
     async upsert(submission) {

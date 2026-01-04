@@ -15,7 +15,9 @@ class userClass {
     }
 
     async findUser(handle) {
-        return await this.collection.findOne({ handle });
+        const ans =  await this.collection.findOne({ handle });
+        //console.log(ans) ; 
+        return ans ;
     }
 
     async upsert(user) {

@@ -8,7 +8,7 @@ class createUser {
     }
 
     async createNew() {
-        const userData = await user.fetchUser(handle) ; 
+        const userData = await user.fetchUser(this.handle) ; 
         const u = new User (userData) ;
         await userdb.insert(u) ; 
         return u ; 
@@ -21,7 +21,8 @@ class fetchUser{
     async findUser(){
         const user = await userdb.findUser(this.handle) ; 
         const subs  = await subdb.findByHandle(this.handle) ; 
-        return {user , subs} ; 
+        const res = {user , submissions : subs} ; 
+        return res ; 
     }
 
 }
